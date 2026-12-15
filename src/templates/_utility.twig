@@ -1,0 +1,135 @@
+{% import '_includes/forms' as forms %}
+
+{% if not isConfigured %}
+	<p>{{ 'utility.notConfigured'|t('mailchimp-connect', { url: url('settings/plugins/mailchimp-connect') })|raw }}</p>
+{% elseif connectionError is defined %}
+	<p class="error">{{ 'utility.connectionError'|t('mailchimp-connect', { message: connectionError }) }}</p>
+{% elseif mailchimpStore is null %}
+	<p>{{ 'utility.noStore'|t('mailchimp-connect') }}</p>
+	<form method="post" accept-charset="UTF-8">
+		{{ actionInput('mailchimp-connect/utility/set-up-store') }}
+		{{ csrfInput() }}
+		<button type="submit" class="btn submit">{{ 'utility.setUpStore'|t('mailchimp-connect') }}</button>
+	</form>
+{% else %}
+	<h2>{{ 'utility.mailchimpStore'|t('mailchimp-connect') }}</h2>
+	<p class="light">{{ 'utility.storeDetails'|t('mailchimp-connect', { name: mailchimpStore.name, id: mailchimpStore.id, audienceId: mailchimpStore.list_id, currency: mailchimpStore.currency_code }) }}</p>
+
+	{% if mailchimpStore.is_syncing %}
+		<p class="warning has-icon">
+			<span class="icon" aria-hidden="true"></span>
+			<span>{{ 'utility.syncingWarning'|t('mailchimp-connect') }}</span>
+		</p>
+		<form method="post" accept-charset="UTF-8" class="utility">
+			{{ actionInput('mailchimp-connect/utility/resume-automations') }}
+			{{ csrfInput() }}
+			<div class="buttons">
+				<button type="submit" class="btn">{{ 'utility.resumeAutomations'|t('mailchimp-connect') }}</button>
+			</div>
+		</form>
+	{% endif %}
+
+	<form method="post" accept-charset="UTF-8" class="utility">
+		{{ actionInput('mailchimp-connect/utility/set-up-store') }}
+		{{ csrfInput() }}
+		<div class="buttons">
+			<button type="submit" class="btn">{{ 'utility.updateStore'|t('mailchimp-connect') }}</button>
+		</div>
+	</form>
+
+	<hr>
+
+	<h2>{{ 'utility.backfill'|t('mailchimp-connect') }}</h2>
+
+	<table class="data">
+		<thead>
+			<tr>
+				<th scope="col">{{ 'utility.record'|t('mailchimp-connect') }}</th>
+				<th scope="col">{{ 'utility.inCraft'|t('mailchimp-connect') }}</th>
+				<th scope="col">{{ 'utility.inMailchimp'|t('mailchimp-connect') }}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for count in counts %}
+				<tr>
+					<th scope="row">{{ count.label }}</th>
+					<td>{{ count.craft is null ? '-' : count.craft|number }}</td>
+					<td>{{ count.mailchimp|number }}</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<p class="light">{{ 'utility.countsInstructions'|t('mailchimp-connect') }}</p>
+
+	<hr>
+	<h2>{{ 'utility.products'|t('mailchimp-connect') }}</h2>
+	<p class="light">{{ 'utility.syncProductsInstructions'|t('mailchimp-connect') }}</p>
+
+	<form method="post" accept-charset="UTF-8" class="utility">
+		{{ actionInput('mailchimp-connect/utility/sync-products') }}
+		{{ csrfInput() }}
+		<div class="buttons">
+			<button type="submit" class="btn">{{ 'utility.syncProducts'|t('mailchimp-connect') }}</button>
+		</div>
+	</form>
+
+	<hr>
+	<h2>{{ 'utility.orders'|t('mailchimp-connect') }}</h2>
+	<p class="light">{{ 'utility.syncOrdersInstructions'|t('mailchimp-connect') }}</p>
+
+	<form method="post" accept-charset="UTF-8" class="utility">
+		{{ actionInput('mailchimp-connect/utility/sync-orders') }}
+		{{ csrfInput() }}
+
+		{{ forms.selectField({
+			first: true,
+			label: 'utility.scope'|t('mailchimp-connect'),
+			instructions: 'utility.scopeInstructions'|t('mailchimp-connect'),
+			id: 'mailchimp-connect-order-scope',
+			name: 'scope',
+			options: scopeOptions,
+		}) }}
+
+		{{ forms.dateField({
+			label: 'utility.since'|t('mailchimp-connect'),
+			instructions: 'utility.sinceInstructions'|t('mailchimp-connect'),
+			id: 'mailchimp-connect-since',
+			name: 'since',
+		}) }}
+
+		<div class="buttons">
+			<button type="submit" class="btn">{{ 'utility.syncOrders'|t('mailchimp-connect') }}</button>
+		</div>
+	</form>
+
+	<hr>
+	<h2>{{ 'utility.customers'|t('mailchimp-connect') }}</h2>
+	<p class="light">{{ 'utility.syncCustomersInstructions'|t('mailchimp-connect') }}</p>
+
+	<form method="post" accept-charset="UTF-8" class="utility">
+		{{ actionInput('mailchimp-connect/utility/sync-customers') }}
+		{{ csrfInput() }}
+
+		{{ forms.selectField({
+			first: true,
+			label: 'utility.scope'|t('mailchimp-connect'),
+			instructions: 'utility.scopeInstructions'|t('mailchimp-connect'),
+			id: 'mailchimp-connect-customer-scope',
+			name: 'scope',
+			options: scopeOptions,
+		}) }}
+
+		<div class="buttons">
+			<button type="submit" class="btn">{{ 'utility.syncCustomers'|t('mailchimp-connect') }}</button>
+			{{ tag('button', {
+				type: 'button',
+				class: ['btn', 'formsubmit'],
+				text: 'utility.syncTags'|t('mailchimp-connect'),
+				data: {
+					action: 'mailchimp-connect/utility/sync-tags',
+				},
+			}) }}
+		</div>
+	</form>
+{% endif %}

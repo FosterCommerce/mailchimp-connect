@@ -1,0 +1,118 @@
+{% import '_includes/forms' as forms %}
+
+{{ forms.autosuggestField({
+	first: true,
+	label: 'settings.apiKey'|t('mailchimp-connect'),
+	instructions: 'settings.apiKeyInstructions'|t('mailchimp-connect'),
+	id: 'apiKey',
+	name: 'apiKey',
+	value: settings.apiKey,
+	suggestEnvVars: true,
+	required: true,
+	errors: settings.getErrors('apiKey'),
+}) }}
+
+{{ forms.autosuggestField({
+	label: 'settings.audienceId'|t('mailchimp-connect'),
+	instructions: 'settings.audienceIdInstructions'|t('mailchimp-connect'),
+	id: 'audienceId',
+	name: 'audienceId',
+	value: settings.audienceId,
+	suggestEnvVars: true,
+	required: true,
+	errors: settings.getErrors('audienceId'),
+}) }}
+
+{% if commerceEnabled %}
+	<hr>
+
+	{{ forms.autosuggestField({
+		label: 'settings.storeId'|t('mailchimp-connect'),
+		instructions: 'settings.storeIdInstructions'|t('mailchimp-connect'),
+		id: 'storeId',
+		name: 'storeId',
+		value: settings.storeId,
+		suggestEnvVars: true,
+		errors: settings.getErrors('storeId'),
+	}) }}
+
+	{{ forms.selectField({
+		label: 'settings.commerceStore'|t('mailchimp-connect'),
+		instructions: 'settings.commerceStoreInstructions'|t('mailchimp-connect'),
+		id: 'commerceStoreUid',
+		name: 'commerceStoreUid',
+		value: settings.commerceStoreUid,
+		options: { '': 'settings.primaryStore'|t('mailchimp-connect') }|merge(storeOptions),
+	}) }}
+
+	<hr>
+
+	{{ forms.lightswitchField({
+		label: 'settings.syncCarts'|t('mailchimp-connect'),
+		instructions: 'settings.syncCartsInstructions'|t('mailchimp-connect'),
+		id: 'syncCarts',
+		name: 'syncCarts',
+		on: settings.syncCarts,
+	}) }}
+
+	{{ forms.lightswitchField({
+		label: 'settings.trackCampaigns'|t('mailchimp-connect'),
+		instructions: 'settings.trackCampaignsInstructions'|t('mailchimp-connect'),
+		id: 'trackCampaigns',
+		name: 'trackCampaigns',
+		on: settings.trackCampaigns,
+	}) }}
+
+	{{ forms.checkboxSelectField({
+		label: 'settings.shippedOrderStatuses'|t('mailchimp-connect'),
+		instructions: 'settings.shippedOrderStatusesInstructions'|t('mailchimp-connect'),
+		id: 'shippedOrderStatusUids',
+		name: 'shippedOrderStatusUids',
+		values: settings.shippedOrderStatusUids,
+		options: orderStatusOptions,
+		errors: settings.getErrors('shippedOrderStatusUids'),
+	}) }}
+
+	{{ forms.checkboxSelectField({
+		label: 'settings.cancelledOrderStatuses'|t('mailchimp-connect'),
+		instructions: 'settings.cancelledOrderStatusesInstructions'|t('mailchimp-connect'),
+		id: 'cancelledOrderStatusUids',
+		name: 'cancelledOrderStatusUids',
+		values: settings.cancelledOrderStatusUids,
+		options: orderStatusOptions,
+		errors: settings.getErrors('cancelledOrderStatusUids'),
+	}) }}
+
+	{{ forms.textField({
+		label: 'settings.newOrderWindowHours'|t('mailchimp-connect'),
+		instructions: 'settings.newOrderWindowHoursInstructions'|t('mailchimp-connect'),
+		id: 'newOrderWindowHours',
+		name: 'newOrderWindowHours',
+		type: 'number',
+		min: 1,
+		size: 5,
+		unit: 'settings.hours'|t('mailchimp-connect'),
+		value: settings.newOrderWindowHours,
+		errors: settings.getErrors('newOrderWindowHours'),
+	}) }}
+
+	{{ forms.checkboxSelectField({
+		label: 'settings.customerTagUserGroups'|t('mailchimp-connect'),
+		instructions: 'settings.customerTagUserGroupsInstructions'|t('mailchimp-connect'),
+		id: 'customerTagUserGroupUids',
+		name: 'customerTagUserGroupUids',
+		values: settings.customerTagUserGroupUids,
+		options: userGroupOptions,
+	}) }}
+
+	<hr>
+
+	{{ forms.selectField({
+		label: 'settings.productImageField'|t('mailchimp-connect'),
+		instructions: 'settings.productImageFieldInstructions'|t('mailchimp-connect'),
+		id: 'productImageFieldUid',
+		name: 'productImageFieldUid',
+		value: settings.productImageFieldUid,
+		options: { '': 'settings.noImage'|t('mailchimp-connect') }|merge(assetFieldOptions),
+	}) }}
+{% endif %}
