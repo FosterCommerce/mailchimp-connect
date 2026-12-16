@@ -66,6 +66,7 @@ Each button queues a job, so the queue has to run before Mailchimp's counts chan
 Enable the emails you want in Mailchimp:
 
 - To send abandoned cart emails, create an [abandoned cart email](https://mailchimp.com/help/create-an-abandoned-cart-email/) in Mailchimp. Abandoned cart emails need a Mailchimp plan that includes them. See [Mailchimp's plans](https://mailchimp.com/pricing/).
+  The email's cart link redirects to the homepage unless you set Commerce's [`loadCartRedirectUrl`](https://craftcms.com/docs/commerce/5.x/configure.html#loadcartredirecturl) to your cart page, such as `'loadCartRedirectUrl' => 'cart'` in `config/commerce.php`.
 - To send order confirmations, invoices, shipping, refund, and cancellation emails, see [order emails](./user-guide/order-emails.md).
 - To credit orders to campaigns, keep **Track Campaigns** enabled and enable e-commerce link tracking in each campaign. See [campaign tracking](./user-guide/campaign-tracking.md).
 
