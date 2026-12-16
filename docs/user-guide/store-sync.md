@@ -45,7 +45,7 @@ With **Tag Customers by User Group**, the plugin tags each customer's contact wi
 
 ## Backfills
 
-Backfills send existing records, such as orders placed before you installed the plugin. Run them from **Utilities -> Mailchimp Connect** or with the [console commands](../reference/console-commands.md). The **Orders** and **Customers** forms take these choices:
+Backfills send existing records, such as orders placed before you installed the plugin. Run them from **Utilities -> Mailchimp Connect** or with the [console commands](../reference/console-commands.md). To use the utility, a user who isn't an admin needs the **Mailchimp Connect** permission under **Utilities**. The **Orders** and **Customers** forms take these choices:
 
 | Field | Form | Options |
 |---|---|---|
