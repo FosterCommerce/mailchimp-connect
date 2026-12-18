@@ -62,6 +62,7 @@
 		"handle": "mailchimp-connect",
 		"name": "Mailchimp Connect",
 		"developer": "Foster Commerce",
+		"developerUrl": "https://www.fostercommerce.com/services/b2b-ecommerce-websites/craft-commerce",
 		"documentationUrl": "https://www.fostercommerce.com/craft-cms-plugins/mailchimp-connect/docs",
 		"class": "fostercommerce\\mailchimpconnect\\Plugin"
 	},
